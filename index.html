@@ -1128,6 +1128,138 @@
       overflow-x: auto;
     }
 
+    /* Original Emails */
+    .email-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .email-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .email-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+    .email-card:target {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .email-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-hover);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .email-head-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+    }
+    .email-source {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .email-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--verified-soft);
+      color: var(--verified);
+    }
+    .email-meta-table {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 3px 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .email-meta-key {
+      color: var(--muted);
+      user-select: none;
+    }
+    .email-meta-val {
+      color: var(--ink-secondary);
+      word-break: break-word;
+    }
+    .email-body {
+      margin: 0;
+      padding: 18px 20px;
+      font-family: var(--font-mono);
+      font-size: 12.8px;
+      line-height: 1.72;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+    }
+    .email-thread-sub {
+      border-top: 1px dashed var(--border-strong);
+      background: var(--bg-alt);
+    }
+    .email-sub-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 20px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .email-sub-summary::-webkit-details-marker { display: none; }
+    .email-sub-summary:hover { background: var(--accent-soft); }
+    .email-sub-body {
+      padding: 0 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .email-sub-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .email-sub-item .email-header { padding: 10px 14px; }
+    .email-sub-item .email-body { padding: 12px 14px; font-size: 12.2px; }
+    .email-sub-compact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .email-redaction-note {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .email-redaction-note strong { color: var(--ink-secondary); font-weight: 500; }
+
     /* Footer */
     footer {
       padding: 32px 0 40px;
@@ -1183,9 +1315,10 @@
       .kpi-cell:nth-child(1), .kpi-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
       .id-grid { grid-template-columns: 1fr; }
       .spec-grid { grid-template-columns: 1fr; }
+      .email-sub-compact-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 860px) {
       .nav-links { display: none; }
       .menu-btn { display: inline-flex; }
     }
@@ -1239,6 +1372,7 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#advisories" data-i18n="nav_advisories">公开漏洞</a>
+        <a href="#emails" data-i18n="nav_emails">邮件原文</a>
         <a href="#timeline" data-i18n="nav_timeline">披露时间线</a>
         <a href="#identities" data-i18n="nav_identities">致谢署名</a>
         <a href="#resume" data-i18n="nav_resume">简历摘要</a>
@@ -1270,6 +1404,7 @@
 
   <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
     <a href="#advisories" data-i18n="nav_advisories">公开漏洞</a>
+    <a href="#emails" data-i18n="nav_emails">邮件原文</a>
     <a href="#timeline" data-i18n="nav_timeline">披露时间线</a>
     <a href="#identities" data-i18n="nav_identities">致谢署名</a>
     <a href="#resume" data-i18n="nav_resume">简历摘要</a>
@@ -1294,8 +1429,9 @@
               浏览全部漏洞公告
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
             </a>
-            <button type="button" class="btn btn-secondary" id="hero-copy-resume">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <a href="#emails" class="btn btn-secondary" data-i18n="hero_cta_emails">查看致谢邮件原文</a>
+            <button type="button" class="text-link" id="hero-copy-resume" style="border:0;background:transparent;font-family:inherit;cursor:pointer;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="15" height="15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span data-i18n="hero_cta_secondary">复制简历摘要</span>
             </button>
             <a href="/advisories.json" target="_blank" rel="noopener" class="text-link mono">
@@ -1379,7 +1515,22 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="timeline">
+    <section class="section section-alt" id="emails">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="emails_heading">官方致谢与确认邮件原文</h2>
+            <p data-i18n="emails_sub">以下为已公开发布漏洞对应的原始往来确认、CVE 分配与 GHSA 接受/发布邮件原文（仅脱敏个人收件地址、跟踪像素与退订鉴权令牌）。</p>
+          </div>
+        </div>
+        <div class="email-grid" id="email-list"></div>
+        <div class="email-redaction-note" data-i18n="emails_note">
+          <strong>原文说明：</strong>正文保留发件方原始英文措辞未作改写；仅移除个人收件邮箱、追踪像素及 GitHub <code>email_token</code> / <code>unsubscribe-auth</code> 等私密鉴权令牌。<code>CVE-2026-158483</code> 由 VulnCheck CNA 直接在漏洞库发布联合署名记录，无单独 CNA 发信，上方已收录关联 PR <code>#34105</code> 维护者与合作者确认邮件。处于保密期的未公开邮件不予展示。
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="timeline">
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -1391,7 +1542,7 @@
       </div>
     </section>
 
-    <section class="section" id="identities">
+    <section class="section section-alt" id="identities">
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -1455,7 +1606,7 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="resume">
+    <section class="section" id="resume">
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -1757,6 +1908,176 @@
         }
       ];
 
+      var EMAIL_PROOFS = [
+        {
+          anchor: 'email-apache-138785',
+          badge: 'CVE-2026-138785',
+          title_zh: 'Apache HTTP Server Security Team — 漏洞确认与 CVE 分配',
+          title_en: 'Apache HTTP Server Security Team — Confirmation & CVE Assignment',
+          from: 'jorton@apache.org',
+          to: '[redacted] (Cc: security@httpd.apache.org)',
+          date: 'Mon, 30 Nov 2026 11:53:27 UTC',
+          subject: 'Re: [SECURITY] mod_http2: unsynchronized APR allocator shared by h2 worker threads (h2_workers.c) — heap double-ownership, child crash/hang, memory leak in 2.4.55–2.4.71',
+          body: [
+            'Dear ,',
+            '',
+            'Thank you for your report. The PMC has confirmed the issue you reported as a vulnerability and is working on a fix. You will be notified once a release containing the fix is available, and are asked to keep the report confidential until then.',
+            '',
+            "We've assigned CVE-2026-138785 for this issue, please let us know how you'd like to be credited.",
+            '',
+            '',
+            'Kind regards,',
+            '',
+            'Joe Orton',
+            'Security Team member for Apache Httpd'
+          ].join('\n'),
+          sub_label_zh: '查看官方已发布致谢页（Apache 2.4.72）',
+          sub_label_en: 'Published vendor advisory (Apache 2.4.72)',
+          verify_url: 'https://httpd.apache.org/security/vulnerabilities_24.html',
+          thread: []
+        },
+        {
+          anchor: 'email-vulncheck-155920',
+          badge: 'CVE-2026-155920',
+          title_zh: 'VulnCheck CNA — CVE 正式发布确认邮件',
+          title_en: 'VulnCheck CNA — Official CVE Publication Notice',
+          from: 'vulncheckogram <disclosure@vulncheck.com>',
+          to: '[redacted]',
+          date: 'Fri, 18 Dec 2026 21:03:21 UTC',
+          subject: 'Re: VulnCheck submission received: ggml-org llama.cpp (ggml-rpc-server) [4f3189bd]',
+          body: [
+            'Hi opopbear,',
+            '',
+            "Thank you for your submission to VulnCheck's Report a Vulnerability service.",
+            '',
+            "We've published the following CVE record:",
+            '  CVE-2026-155920',
+            '  ggml-org/llama.cpp: llama.cpp b12658 through b13467 Out-of-Bounds Read/Write via ggml-rpc Zero-Stride Tensor',
+            '  Affected: llama.cpp >= b12658, <= b13467',
+            '',
+            'Omar0Gamal is also credited as a finder on CVE-2026-155920, since llama.cpp pull request #34105 described the same flaw publicly first.',
+            '',
+            "Before requesting a CVE, reporters must make every effort to contact the project's maintainers first, through the repository's security policy, a private vulnerability report, or their published security contact, so they hear about the issue from you rather than from a published record.",
+            '',
+            'Thanks,',
+            '',
+            'Scott Moore',
+            'VulnCheck CNA',
+            'smoore@vulncheck.com'
+          ].join('\n'),
+          verify_url: 'https://www.vulncheck.com/advisories/llama-cpp-b12658-through-b13467-out-of-bounds-read-write-via-ggml-rpc-zero-stride-tensor',
+          thread_toggle_zh: '展开完整同线程往来（12-04 受理 · 12-17 漏洞确认 · 12-18 移交分配队列）',
+          thread_toggle_en: 'Show earlier emails in thread (Dec 4 receipt · Dec 17 confirmation · Dec 18 queue)',
+          thread: [
+            {
+              from: 'Wade Sparks <disclosure@vulncheck.com>',
+              date: 'Fri, 18 Dec 2026 19:28:38 UTC',
+              body: "Hi opopbear,\n\nThanks - I've transferred this case over to our CVE assignment queue for further validation. You should be hearing back shortly.\n\nBest regards,\n---\nWade Sparks III\nVulnCheck\nSenior Vulnerability Analyst"
+            },
+            {
+              from: 'Wade Sparks <disclosure@vulncheck.com>',
+              date: 'Thu, 17 Dec 2026 18:45:00 UTC',
+              body: "Hello opopbear,\n\nThank you for reporting this finding to VulnCheck for coordinated vulnerability disclosure (CVD): 4f3189bd-c5dd-4c2f-b65b-9f42c146af27 · submitted December 4, 2026.\n\nWe confirmed the zero-stride Q8_0 data-pointer bypass in ggml-rpc-server, and it is still present in the latest release, v1.2.0 (December 16, 2026). However, llama.cpp's security policy states that its private security disclosure program is disabled until further notice, that security emails will be ignored, and that fixes should be submitted directly to the repository as public pull requests. GitHub private vulnerability reporting is also turned off for the repository. Since the maintainers do not accept private reports, there is no private coordination for VulnCheck to do, so we are closing your CVD submission.\n\nFollowing the project's policy, you can submit your candidate fix as a public pull request to ggml-org/llama.cpp. Once a public pull request or GitHub issue describing this finding exists, please reply on this thread with the link and we will evaluate it for CVE assignment.\n\nVulnCheck appreciates and values community vulnerability reports, and we hope you'll submit again in the future.\n\nBest regards,\n---\nWade Sparks III\nVulnCheck\nVulnerability Analyst"
+            },
+            {
+              from: 'VulnCheck CNA <disclosure@vulncheck.com>',
+              date: 'Fri, 04 Dec 2026 04:27:02 UTC',
+              body: "Greetings opopbear,\n\nThank you for your submission to VulnCheck. We have received your report and it has been logged for review.\n\nOur team will investigate the details, validate the findings, and follow up with you on next steps. If we need any additional information to reproduce or confirm the issue, we will reach out directly.\n\nWe appreciate you taking the time to share this with us.\n\nYour submission:\n• 4f3189bd-c5dd-4c2f-b65b-9f42c146af27 · submitted 2026-12-04 04:15 · ggml-org llama.cpp (ggml-rpc-server)\n\n--\nVulnCheck CNA Team"
+            }
+          ]
+        },
+        {
+          anchor: 'email-llamacpp-pr',
+          badge: 'CVE-2026-158483 · PR #34105',
+          title_zh: 'ggml-org/llama.cpp — 回归测试致谢、Co-author 与关联 CVE 确认',
+          title_en: 'ggml-org/llama.cpp — Upstream PR #34105 Credit & CVE Notes',
+          from: 'Omar gamal <notifications@github.com>',
+          to: 'ggml-org/llama.cpp (Cc: 555flash)',
+          date: 'Mon, 21 Dec 2026 11:19:21 PST',
+          subject: 'Re: [ggml-org/llama.cpp] rpc : validate nb[0] and zero-byte tensor/view bounds (PR #34105)',
+          body: [
+            'Omar0Gamal left a comment (ggml-org/llama.cpp#34105)',
+            '',
+            "Thanks @555flash! I've added the wire-level regression tests from #35110 to this PR with you as co-author, and they pass locally on Linux (`ctest -R test-rpc`)."
+          ].join('\n'),
+          verify_url: 'https://github.com/ggml-org/llama.cpp/pull/34105',
+          thread_toggle_zh: '展开同线程另外 2 封通知（CVE-2026-155920 技术致谢 · CVE-2026-158483 确认）',
+          thread_toggle_en: 'Show 2 more PR notifications (CVE-2026-155920 credit · CVE-2026-158483 note)',
+          thread: [
+            {
+              from: 'Omar gamal <notifications@github.com>',
+              date: 'Mon, 21 Dec 2026 04:59:07 PST',
+              body: 'Omar0Gamal left a comment (ggml-org/llama.cpp#34105)\n\nRebased onto current master (no conflicts) and pushed one more commit: the `nb[0] >= ggml_type_size(type)` check now applies to all non-empty tensors, not just block-quantized ones. With `blck_size == 1` and `nb[0] = 0`, `rpc_tensor_nbytes()` only accounts for one element in dim 0, while kernels like `GET_ROWS`/`RMS_NORM` write the full row. Thanks to @555flash for pointing that out in #35110.\n\nThis is the issue tracked as CVE-2026-155920.'
+            },
+            {
+              from: 'shahakMorag <notifications@github.com>',
+              date: 'Wed, 23 Dec 2026 06:10:03 PST',
+              body: 'shahakMorag left a comment (ggml-org/llama.cpp#34105)\n\nThis PR also fixes CVE-2026-158483 (end-of-buffer out-of-bounds read/write through an undersized nb[0]), published today, in addition to CVE-2026-155920. We are two of the reporters of CVE-2026-158483. Both issues are still present on master at 4aec11771dacb1bb4cdd03a37cfc5021bef799da.'
+            }
+          ]
+        }
+      ];
+
+      var GHSA_EMAILS = [
+        {
+          anchor: 'email-ghsa-prest-wh3g',
+          badge: 'GHSA-wh3g-mwxc-6g7j',
+          repo: 'prest/prest',
+          from: 'Arthur Silva <notifications@github.com>',
+          subject: 'Re: [prest/prest] JwtMiddleware Discards Verified User Identity Claims ... (GHSA-wh3g-mwxc-6g7j)',
+          events: [
+            { date: 'Sun, 13 Dec 2026 12:02:19 PST', text: 'Accepted GHSA-wh3g-mwxc-6g7j.' },
+            { date: 'Sat, 19 Dec 2026 05:53:33 PST', text: 'Published GHSA-wh3g-mwxc-6g7j.' }
+          ],
+          url: 'https://github.com/prest/prest/security/advisories/GHSA-wh3g-mwxc-6g7j'
+        },
+        {
+          anchor: 'email-ghsa-daptin',
+          badge: 'GHSA-hh6m-vmr6-r473',
+          repo: 'daptin/daptin',
+          from: 'Parth Mudgal <notifications@github.com>',
+          subject: 'Re: [daptin/daptin] Yjs resource rooms bypass world table access and read-only permissions (GHSA-hh6m-vmr6-r473)',
+          events: [
+            { date: 'Sat, 28 Nov 2026 06:47:07 PST', text: 'Accepted GHSA-hh6m-vmr6-r473.' },
+            { date: 'Sat, 28 Nov 2026 06:51:10 PST', text: 'Published GHSA-hh6m-vmr6-r473.' }
+          ],
+          url: 'https://github.com/daptin/daptin/security/advisories/GHSA-hh6m-vmr6-r473'
+        },
+        {
+          anchor: 'email-ghsa-prest-85q4',
+          badge: 'GHSA-85q4-xhmq-ghr6',
+          repo: 'prest/prest',
+          from: 'Arthur Silva <notifications@github.com>',
+          subject: 'Re: [prest/prest] CRUDHandler.Update and CRUDHandler.Delete Bypass Per-Field Read ACL ... (GHSA-85q4-xhmq-ghr6)',
+          events: [
+            { date: 'Sun, 13 Dec 2026 10:53:05 PST', text: 'Accepted GHSA-85q4-xhmq-ghr6.' },
+            { date: 'Sat, 19 Dec 2026 05:53:34 PST', text: 'Published GHSA-85q4-xhmq-ghr6.' }
+          ],
+          url: 'https://github.com/prest/prest/security/advisories/GHSA-85q4-xhmq-ghr6'
+        },
+        {
+          anchor: 'email-ghsa-phoenix',
+          badge: 'GHSA-v23v-388x-r946',
+          repo: 'Arize-ai/phoenix',
+          from: 'Mikyo King <notifications@github.com>',
+          subject: 'Re: [Arize-ai/phoenix] Incomplete Remediation of Python Format-String Attribute Traversal ... (GHSA-v23v-388x-r946)',
+          events: [
+            { date: 'Fri, 18 Dec 2026 10:40:55 PST', text: 'Published GHSA-v23v-388x-r946.' }
+          ],
+          url: 'https://github.com/Arize-ai/phoenix/security/advisories/GHSA-v23v-388x-r946'
+        }
+      ];
+
+      var EMAIL_ANCHOR_MAP = {
+        'CVE-2026-138785': '#email-apache-138785',
+        'CVE-2026-155920': '#email-vulncheck-155920',
+        'CVE-2026-158483': '#email-llamacpp-pr',
+        'GHSA-wh3g-mwxc-6g7j': '#email-ghsa-prest-wh3g',
+        'GHSA-hh6m-vmr6-r473': '#email-ghsa-daptin',
+        'GHSA-85q4-xhmq-ghr6': '#email-ghsa-prest-85q4',
+        'GHSA-v23v-388x-r946': '#email-ghsa-phoenix'
+      };
+
       var TIMELINE = [
         { date: '2026-12-23', sev: 'high', id: 'CVE-2026-158483', url: 'https://www.cve.org/CVERecord?id=CVE-2026-158483', zh: 'VulnCheck CNA 发布 llama.cpp ggml-rpc 张量步长堆越界读写公告，联合致谢 555flash。', en: 'VulnCheck CNA published llama.cpp ggml-rpc tensor stride heap OOB advisory, co-crediting 555flash.' },
         { date: '2026-12-19', sev: 'high', id: 'GHSA-wh3g-mwxc-6g7j', url: 'https://github.com/prest/prest/security/advisories/GHSA-wh3g-mwxc-6g7j', zh: 'prest/prest 同步发布两项高危安全公告（含 GHSA-85q4-xhmq-ghr6），公开致谢 @OPENITY5659。', en: 'prest/prest published two high-severity advisories (with GHSA-85q4-xhmq-ghr6), crediting @OPENITY5659.' },
@@ -1791,6 +2112,7 @@
         zh: {
           skip: '跳至正文',
           nav_advisories: '公开漏洞',
+          nav_emails: '邮件原文',
           nav_timeline: '披露时间线',
           nav_identities: '致谢署名',
           nav_resume: '简历摘要',
@@ -1800,7 +2122,14 @@
           hero_title: '漏洞研究与官方安全致谢',
           hero_lead: '聚焦基础设施内存安全、HTTP/2 并发竞态、大模型推理引擎 RPC 协议与开源后端权限边界。仅收录已公开发布、可在官方漏洞库独立核验的 CVE、GHSA 与厂商安全致谢。',
           hero_cta_primary: '浏览全部漏洞公告',
+          hero_cta_emails: '查看致谢邮件原文',
           hero_cta_secondary: '复制简历摘要',
+          emails_heading: '官方致谢与确认邮件原文',
+          emails_sub: '以下为已公开发布漏洞对应的原始往来确认、CVE 分配与 GHSA 接受/发布邮件原文（仅脱敏个人收件地址、跟踪像素与退订鉴权令牌）。',
+          emails_note: '<strong>原文说明：</strong>正文保留发件方原始英文措辞未作改写；仅移除个人收件邮箱、追踪像素及 GitHub <code>email_token</code> / <code>unsubscribe-auth</code> 等私密鉴权令牌。<code>CVE-2026-158483</code> 由 VulnCheck CNA 直接在漏洞库发布联合署名记录，无单独 CNA 发信，上方已收录关联 PR <code>#34105</code> 维护者与合作者确认邮件。处于保密期的未公开邮件不予展示。',
+          email_copy: '复制原文',
+          email_view_source: '核验链接 ↗',
+          ref_email: '致谢邮件',
           kpi_total_label: '公开漏洞公告',
           kpi_total_sub: '3 CVE + 4 GHSA',
           kpi_cvss_label: '最高 CVSS 3.1',
@@ -1854,6 +2183,7 @@
         en: {
           skip: 'Skip to content',
           nav_advisories: 'Advisories',
+          nav_emails: 'Emails',
           nav_timeline: 'Timeline',
           nav_identities: 'Identities',
           nav_resume: 'Resume Copy',
@@ -1863,7 +2193,14 @@
           hero_title: 'Security Research & Official Advisories',
           hero_lead: 'Focused on infrastructure memory safety, HTTP/2 concurrency races, LLM inference RPC protocols, and authorization boundaries. Only publicly published CVEs, GHSAs, and vendor acknowledgements are listed below.',
           hero_cta_primary: 'Browse Advisories',
+          hero_cta_emails: 'View Original Emails',
           hero_cta_secondary: 'Copy Resume Summary',
+          emails_heading: 'Original Acknowledgement Emails',
+          emails_sub: 'Verbatim confirmation, CVE assignment, and GHSA acceptance/publication notices for publicly disclosed advisories only (recipient addresses, tracking pixels, and unsubscribe auth tokens redacted).',
+          emails_note: '<strong>Redaction note:</strong> Email bodies are preserved verbatim without editing. Only personal recipient addresses, tracking pixels, and GitHub <code>email_token</code> / <code>unsubscribe-auth</code> links were stripped. <code>CVE-2026-158483</code> was published directly by VulnCheck CNA without a separate email notice; the related upstream PR <code>#34105</code> maintainer confirmation is included above. Embargoed threads are excluded.',
+          email_copy: 'Copy text',
+          email_view_source: 'Verify ↗',
+          ref_email: 'Email Proof',
           kpi_total_label: 'Published Advisories',
           kpi_total_sub: '3 CVE + 4 GHSA',
           kpi_cvss_label: 'Highest CVSS 3.1',
@@ -1979,7 +2316,7 @@
         for (var i = 0; i < nodes.length; i++) {
           var key = nodes[i].getAttribute('data-i18n');
           if (!dict[key]) continue;
-          if (key === 'cvd_note') {
+          if (key === 'cvd_note' || key === 'emails_note') {
             nodes[i].innerHTML = dict[key];
           } else if (key === 'hero_cta_primary') {
             var svg = nodes[i].querySelector('svg');
@@ -2002,6 +2339,7 @@
         }
         renderResume();
         renderAdvisories();
+        renderEmails();
         renderTimeline();
       }
 
@@ -2065,6 +2403,10 @@
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>' +
               '</a>';
           }).join('');
+          if (EMAIL_ANCHOR_MAP[item.id]) {
+            refsHtml += '<a class="ref-link" href="' + esc(EMAIL_ANCHOR_MAP[item.id]) + '" style="border-color:var(--accent);color:var(--accent);">' +
+              esc(dict.ref_email) + ' ↓</a>';
+          }
 
           var specs = [
             { label: dict.lbl_cvss31, value: item.cvss31Vector, mono: true },
@@ -2141,6 +2483,84 @@
         }).join('');
 
         container.innerHTML = html;
+      }
+
+      function renderEmails() {
+        var el = document.getElementById('email-list');
+        if (!el) return;
+        var dict = I18N[state.lang];
+        var copyIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+
+        var mainCards = EMAIL_PROOFS.map(function (em) {
+          var title = state.lang === 'en' ? em.title_en : em.title_zh;
+          var copyPayload = 'From: ' + em.from + '\nDate: ' + em.date + '\nSubject: ' + em.subject + '\n\n' + em.body;
+          var threadHtml = '';
+          if (em.thread && em.thread.length) {
+            var toggleText = state.lang === 'en' ? em.thread_toggle_en : em.thread_toggle_zh;
+            var itemsHtml = em.thread.map(function (sub) {
+              return '<div class="email-sub-item">' +
+                '<div class="email-header"><div class="email-meta-table">' +
+                  '<span class="email-meta-key">From</span><span class="email-meta-val">' + esc(sub.from) + '</span>' +
+                  '<span class="email-meta-key">Date</span><span class="email-meta-val">' + esc(sub.date) + '</span>' +
+                '</div></div>' +
+                '<pre class="email-body">' + esc(sub.body) + '</pre>' +
+              '</div>';
+            }).join('');
+            threadHtml = '<details class="email-thread-sub">' +
+              '<summary class="email-sub-summary"><span>' + esc(toggleText) + '</span><span>▾</span></summary>' +
+              '<div class="email-sub-body">' + itemsHtml + '</div>' +
+            '</details>';
+          }
+
+          return '<article class="email-card" id="' + esc(em.anchor) + '">' +
+            '<div class="email-header">' +
+              '<div class="email-head-top">' +
+                '<div class="email-source">' +
+                  '<span class="email-badge">' + esc(em.badge) + '</span>' +
+                  '<span>' + esc(title) + '</span>' +
+                '</div>' +
+                '<div style="display:flex;align-items:center;gap:8px;">' +
+                  '<a class="ref-link" href="' + esc(em.verify_url) + '" target="_blank" rel="noopener">' + esc(dict.email_view_source) + '</a>' +
+                  '<button type="button" class="copy-line-btn" data-copy="' + esc(copyPayload) + '">' + copyIcon + '<span>' + esc(dict.email_copy) + '</span></button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="email-meta-table">' +
+                '<span class="email-meta-key">From</span><span class="email-meta-val">' + esc(em.from) + '</span>' +
+                '<span class="email-meta-key">To</span><span class="email-meta-val">' + esc(em.to) + '</span>' +
+                '<span class="email-meta-key">Date</span><span class="email-meta-val">' + esc(em.date) + '</span>' +
+                '<span class="email-meta-key">Subject</span><span class="email-meta-val">' + esc(em.subject) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<pre class="email-body">' + esc(em.body) + '</pre>' +
+            threadHtml +
+          '</article>';
+        }).join('');
+
+        var ghsaCards = '<div class="email-sub-compact-grid">' + GHSA_EMAILS.map(function (g) {
+          var bodyLines = g.events.map(function (ev) { return '[' + ev.date + ']  ' + ev.text; }).join('\n');
+          var copyPayload = 'From: ' + g.from + '\nSubject: ' + g.subject + '\n\n' + bodyLines;
+          return '<article class="email-card" id="' + esc(g.anchor) + '">' +
+            '<div class="email-header">' +
+              '<div class="email-head-top">' +
+                '<div class="email-source">' +
+                  '<span class="email-badge">' + esc(g.badge) + '</span>' +
+                  '<span class="mono" style="font-size:12.5px;color:var(--muted);font-weight:500;">' + esc(g.repo) + '</span>' +
+                '</div>' +
+                '<div style="display:flex;align-items:center;gap:6px;">' +
+                  '<a class="ref-link" href="' + esc(g.url) + '" target="_blank" rel="noopener">' + esc(dict.email_view_source) + '</a>' +
+                  '<button type="button" class="copy-mini" data-copy="' + esc(copyPayload) + '" aria-label="Copy ' + esc(g.badge) + ' email" title="' + esc(dict.email_copy) + '">' + copyIcon + '</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="email-meta-table">' +
+                '<span class="email-meta-key">From</span><span class="email-meta-val">' + esc(g.from) + '</span>' +
+                '<span class="email-meta-key">Subject</span><span class="email-meta-val">' + esc(g.subject) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<pre class="email-body">' + esc(bodyLines) + '</pre>' +
+          '</article>';
+        }).join('') + '</div>';
+
+        el.innerHTML = mainCards + ghsaCards;
       }
 
       function renderTimeline() {
