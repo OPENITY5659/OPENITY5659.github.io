@@ -1,0 +1,37 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    Even-odd cutout mask centered at (960, 540).
+    At scale(24+) around 50% 50%, the central silicon die aperture (x=830..1090, y=410..670)
+    expands beyond 1920x1080 so 100% of the underlying video is visible.
+    As ScrollTrigger scrubs scale -> 1, the black mask frames a precision Apple-Silicon-style
+    die + side pins emblem centered over the glowing video.
+  -->
+  <path fill-rule="evenodd" clip-rule="evenodd" fill="#000000" d="
+    M0 0H1920V1080H0V0Z
+    M810 340
+    C810 312.386 832.386 290 860 290
+    H1060
+    C1087.61 290 1110 312.386 1110 340
+    V740
+    C1110 767.614 1087.61 790 1060 790
+    H860
+    C832.386 790 810 767.614 810 740
+    V340Z
+    M742 380H786V412H742V380Z
+    M742 452H786V484H742V452Z
+    M742 524H786V556H742V524Z
+    M742 596H786V628H742V596Z
+    M742 668H786V700H742V668Z
+    M1134 380H1178V412H1134V380Z
+    M1134 452H1178V484H1134V452Z
+    M1134 524H1178V556H1134V524Z
+    M1134 596H1178V628H1134V596Z
+    M1134 668H1178V700H1134V668Z
+    M868 232H900V268H868V232Z
+    M944 232H976V268H944V232Z
+    M1020 232H1052V268H1020V232Z
+    M868 812H900V848H868V812Z
+    M944 812H976V848H944V812Z
+    M1020 812H1052V848H1020V812Z
+  "/>
+</svg>
